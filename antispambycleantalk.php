@@ -6,7 +6,7 @@
  * @version 6.4
  * @package Cleantalk
  * @subpackage Joomla
- * @author CleanTalk (welcome@cleantalk.org) 
+ * @author CleanTalk (welcome@cleantalk.org)
  * @copyright (C) 2016 Сleantalk team (http://cleantalk.org)
  * @license GNU/GPL: http://www.gnu.org/copyleft/gpl.html
  *
@@ -22,7 +22,7 @@ if(!defined('DS'))
 require_once(dirname(__FILE__) . DS . 'cleantalk.class.php');
 require_once(dirname(__FILE__) . DS . 'custom_config.php');
 
-class plgSystemAntispambycleantalk extends JPlugin 
+class plgSystemAntispambycleantalk extends JPlugin
 {
     /**
      * Plugin version string for server
@@ -30,10 +30,10 @@ class plgSystemAntispambycleantalk extends JPlugin
     const ENGINE = 'joomla3-64';
 
     /*
-     * Flag marked JComments form initilization. 
+     * Flag marked JComments form initilization.
      */
     private $JCReady = false;
-    
+
     /**
      * Form submited without page load
      */
@@ -48,7 +48,7 @@ class plgSystemAntispambycleantalk extends JPlugin
      * Minimum time between remote calls
      */
     const APBCT_REMOTE_CALL_SLEEP = 10;
-     
+
     /**
      * Constructor
      * @access public
@@ -75,21 +75,21 @@ class plgSystemAntispambycleantalk extends JPlugin
 		{
 			$this->_id = $config['id'];
 		}
-		else $this->_id = $this->getId();        
+		else $this->_id = $this->getId();
 
-        $this->loadLanguage();	
-    } 
+        $this->loadLanguage();
+    }
 
 	private function getId()
 	{
 		$db=JFactory::getDBO();
 		if(!version_compare(JVERSION, '3', 'ge')){ //joomla 2.5
-		
+
 			$sql='SELECT extension_id FROM #__extensions WHERE folder ="'.$db->getEscaped('system').'" AND element ="'.$db->getEscaped('antispambycleantalk').'"';
 			$db->setQuery($sql);
-			
+
 		}else{
-			
+
 			$query = $db->getQuery(true);
 			$query
 				->select($db->quoteName('a.extension_id'))
@@ -103,7 +103,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 			return 0;
 		else
 			return (int)$plg->extension_id;
-		
+
 	}
 
     private function cleantalk_get_checkjs_code()
@@ -133,35 +133,35 @@ class plgSystemAntispambycleantalk extends JPlugin
 	        // Get new key if the latest key is too old
 	        if (time() - $latest_key_time > $config['js_key_lifetime']) {
 	            $keys[$key] = time();
-	        }	        
+	        }
 	    }
 	    else $keys = array($key => time());
-	                
+
         if (md5(json_encode($keys)) != $keys_checksum) {
         	$save_params['js_keys'] = $keys;
         	$this->saveCTConfig($save_params);
-        }         	
-                       
-		return $key;	
-    }  
-	    
+        }
+
+		return $key;
+    }
+
 	/*
 	* Checks if auth_key is paid or not
 	*/
-    
+
 	private function checkIsPaid($ct_api_key = '' , $force_check = false)
-	{		
-		$config = $this->getCTConfig();	
-		$api_key = trim($ct_api_key);	
+	{
+		$config = $this->getCTConfig();
+		$api_key = trim($ct_api_key);
 
 
 		if($config['acc_status_last_check'] < time() - $config['acc_status_check_interval'] || $force_check)
-		{				
+		{
 			$result = CleantalkHelper::api_method__notice_paid_till($api_key);
 			$save_params = array();
-			
+
 			$save_params['connection_reports'] = $config['connection_reports'];
-		    $save_params['acc_status_last_check'] = time();	
+		    $save_params['acc_status_last_check'] = time();
 
 			if (empty($result['error']))
 			{
@@ -173,26 +173,26 @@ class plgSystemAntispambycleantalk extends JPlugin
 		    	$save_params['user_token'] = isset($result['user_token']) ? $result['user_token'] : '';
 		    	$save_params['spam_count'] = isset($result['spam_count']) ? $result['spam_count'] : 0;
 		    	$save_params['moderate_ip'] = isset($result['moderate_ip']) ? $result['moderate_ip'] : 0;
-		    	$save_params['moderate'] = isset($result['moderate']) ? $result['moderate'] : 0;				    	
-		    	$save_params['show_review'] = isset($result['show_review']) ? $result['show_review'] : 0; 
+		    	$save_params['moderate'] = isset($result['moderate']) ? $result['moderate'] : 0;
+		    	$save_params['show_review'] = isset($result['show_review']) ? $result['show_review'] : 0;
 		    	$save_params['service_id'] = isset($result['service_id']) ? $result['service_id'] : '';
 		    	$save_params['license_trial'] = isset($result['license_trial']) ? $result['license_trial'] : 0;
-		    	$save_params['valid'] = isset($result['valid']) ? $result['valid'] : 0;		
-		    	$save_params['auto_update_app'] = isset($result['auto_update_app']) ? $result['auto_update_app'] : 0;	
-		    	$save_params['show_auto_update_notice'] = isset($result['show_auto_update_notice']) ? $result['show_auto_update_notice'] : 0;			    	 
-		    	$save_params['ip_license'] = isset($result['ip_license']) ? $result['ip_license'] : 0;		
+		    	$save_params['valid'] = isset($result['valid']) ? $result['valid'] : 0;
+		    	$save_params['auto_update_app'] = isset($result['auto_update_app']) ? $result['auto_update_app'] : 0;
+		    	$save_params['show_auto_update_notice'] = isset($result['show_auto_update_notice']) ? $result['show_auto_update_notice'] : 0;
+		    	$save_params['ip_license'] = isset($result['ip_license']) ? $result['ip_license'] : 0;
 
 			}
-			else $save_params['ct_key_is_ok'] = 0;				
-		}	
-		
-		return isset($save_params) ? $save_params : null;				
+			else $save_params['ct_key_is_ok'] = 0;
+		}
+
+		return isset($save_params) ? $save_params : null;
     }
-    
+
     /*
 	* Get data from submit recursively
 	*/
-	
+
 	private function getFieldsAny($arr, $message=array(), $email = null, $nickname = array('nick' => '', 'first' => '', 'last' => ''), $subject = null, $contact = true, $prev_name = '')
 	{
 
@@ -201,7 +201,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		    'ipn_track_id', 	// PayPal IPN #
 		    'txn_type', 		// PayPal transaction type
 		    'payment_status', 	// PayPal payment status
-		    'ccbill_ipn', 		// CCBill IPN 
+		    'ccbill_ipn', 		// CCBill IPN
 			'ct_checkjs', 		// skip ct_checkjs field
 			'api_mode',         // DigiStore-API
 			'loadLastCommentId', // Plugin: WP Discuz. ticket_id=5571
@@ -216,7 +216,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		);
 
 		// Skip feilds with these strings and known service fields
-		$skip_fields_with_strings = array( 
+		$skip_fields_with_strings = array(
 			// Common
 			'ct_checkjs', //Do not send ct_checkjs
 			'nonce', //nonce for strings such as 'rsvp_nonce_name'
@@ -247,7 +247,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 			'formData_id',
 			'formData_settings',
 			'formData_fields_\d+_id',
-			'formData_fields_\d+_files.*',		
+			'formData_fields_\d+_files.*',
 			// E_signature
 			'recipient_signature',
 			'output_\d+_\w{0,2}',
@@ -279,7 +279,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		);
 		$fields_exclusions = CleantalkCustomConfig::get_fields_exclusions();
 		if ($fields_exclusions)
-		    array_merge($skip_fields_with_strings,$fields_exclusions); 	
+		    array_merge($skip_fields_with_strings,$fields_exclusions);
 		// Reset $message if we have a sign-up data
 		$skip_message_post = array(
 		    'edd_action', // Easy Digital Downloads
@@ -289,31 +289,31 @@ class plgSystemAntispambycleantalk extends JPlugin
 				if(@array_key_exists($value,$_GET)||@array_key_exists($value,$_POST))
 					$contact = false;
 			} unset($value);
-			
+
 		if(count($arr)){
 			foreach($arr as $key => $value){
-				
+
 				if(gettype($value)=='string'){
 					$decoded_json_value = json_decode($value, true);
 					if($decoded_json_value !== null)
 						$value = $decoded_json_value;
 				}
-				
+
 				if(!is_array($value) && !is_object($value)){
-					
+
 					if (in_array($key, $skip_params, true) && $key != 0 && $key != '' || preg_match("/^ct_checkjs/", $key))
 						$contact = false;
-					
+
 					if($value === '')
 						continue;
-					
+
 					// Skipping fields names with strings from (array)skip_fields_with_strings
 					foreach($skip_fields_with_strings as $needle){
 						if (preg_match("/".$needle."/", $prev_name.$key) == 1){
 							continue(2);
 						}
 					}unset($needle);
-					
+
 					// Obfuscating params
 					foreach($obfuscate_params as $needle){
 						if (strpos($key, $needle) !== false){
@@ -321,22 +321,22 @@ class plgSystemAntispambycleantalk extends JPlugin
 							continue(2);
 						}
 					}unset($needle);
-					
+
 
 					// Decodes URL-encoded data to string.
-					$value = urldecode($value);	
+					$value = urldecode($value);
 
 					// Email
 					if (!$email && preg_match("/^\S+@\S+\.\S+$/", $value)){
 						$email = $value;
-						
+
 					// Names
 					}elseif (preg_match("/name/i", $key)){
-						
+
 						preg_match("/((name.?)?(your|first|for)(.?name)?)$/", $key, $match_forename);
 						preg_match("/((name.?)?(last|family|second|sur)(.?name)?)$/", $key, $match_surname);
 						preg_match("/^(name.?)?(nick|user)(.?name)?$/", $key, $match_nickname);
-						
+
 						if(count($match_forename) > 1)
 							$nickname['first'] = $value;
 						elseif(count($match_surname) > 1)
@@ -345,26 +345,26 @@ class plgSystemAntispambycleantalk extends JPlugin
 							$nickname['nick'] = $value;
 						else
 							$message[$prev_name.$key] = $value;
-					
+
 					// Subject
 					}elseif ($subject === null && preg_match("/subject/i", $key)){
 						$subject = $value;
-					
+
 					// Message
 					}else{
-						$message[$prev_name.$key] = $value;					
+						$message[$prev_name.$key] = $value;
 					}
-					
+
 				}elseif(!is_object($value)){
-					
+
 					$prev_name_original = $prev_name;
 					$prev_name = ($prev_name === '' ? $key.'_' : $prev_name.$key.'_');
-					
+
 					$temp = $this->getFieldsAny($value, $message, $email, $nickname, $subject, $contact, $prev_name);
-					
+
 					$message 	= $temp['message'];
 					$email 		= ($temp['email'] 		? $temp['email'] : null);
-					$nickname 	= ($temp['nickname'] 	? $temp['nickname'] : null);				
+					$nickname 	= ($temp['nickname'] 	? $temp['nickname'] : null);
 					$subject 	= ($temp['subject'] 	? $temp['subject'] : null);
 					if($contact === true)
 						$contact = ($temp['contact'] === false ? false : true);
@@ -397,10 +397,10 @@ class plgSystemAntispambycleantalk extends JPlugin
 			'subject' 	=> $subject,
 			'contact' 	=> $contact,
 			'message' 	=> $message
-		);	
+		);
 		return $return_param;
 	}
-	
+
 	/**
 	* Masks a value with asterisks (*) Needed by the getFieldsAny()
 	* @return string
@@ -412,18 +412,18 @@ class plgSystemAntispambycleantalk extends JPlugin
 		}
 
 		return $value;
-	}	
+	}
     /**
      * This event is triggered after Joomla initialization
      * Joomla 1.5
      * @access public
      */
-    
+
     public function onAfterInitialise()
     {
-		
+
 		$config = $this->getCTConfig();
-        $app = JFactory::getApplication(); 
+        $app = JFactory::getApplication();
 
         if (!$app->isAdmin())
         {
@@ -433,81 +433,69 @@ class plgSystemAntispambycleantalk extends JPlugin
 			}
         }
 
-		if($app->isAdmin() && $app->input->get('layout') == 'edit' && $app->input->get('extension_id') == $this->_id)
-		{
+		if (
+            $app->isAdmin()
+            && $app->input->get('layout') == 'edit'
+            && $app->input->get('extension_id') == $this->_id
+        ) {
 			$output = null;
 			$save_params = array();
-			
+
+			$check_type = isset($_POST['check_type']) ? $_POST['check_type'] : null;
+			$is_spam_search = $check_type === 'users' || $check_type === 'comments';
+			$is_user_delete = isset($_POST['ct_del_user_ids']);
+			$is_comment_delete = isset($_POST['ct_del_comment_ids']);
+
+			if ($is_spam_search || $is_user_delete || $is_comment_delete)
+			{
+				$this->require_spamcheck_access($app);
+			}
+
+			$user_ids = $is_user_delete ? self::validate_delete_ids($_POST['ct_del_user_ids'], '2147483647') : null;
+			$comment_ids = $is_comment_delete ? self::validate_delete_ids($_POST['ct_del_comment_ids'], '4294967295') : null;
+			if ($user_ids === false || $comment_ids === false)
+			{
+				header('Content-Type: text/plain; charset=utf-8', true, 400);
+				$app->close(JText::_('JGLOBAL_VALIDATION_FORM_FAILED'));
+			}
+
+			if ($is_spam_search) {
+				$output = $this->handle_spam_search($app, $check_type, $_POST);
+			}
+
 			// Close review banner
 			if(isset($_POST['ct_delete_notice'])&&$_POST['ct_delete_notice']==='yes')
 				$save_params['show_review_done'] = 1;
-			
-			// Getting key automatically
-			if(isset($_POST['get_auto_key']) && $_POST['get_auto_key'] === 'yes'){
 
+			// Getting key automatically
+			if(isset($_POST['get_auto_key']) && $_POST['get_auto_key'] === 'yes') {
 				$output = CleantalkHelper::api_method__get_api_key(JFactory::getConfig()->get('mailfrom'), $_SERVER['HTTP_HOST'], 'joomla3');
 				// Checks if the user token is empty, then get user token by notice_paid_till()
-				if(empty($output['user_token'])){				
+				if(empty($output['user_token'])){
 					$result_tmp = CleantalkHelper::api_method__notice_paid_till($output['auth_key']);
-					$output['user_token'] = $result_tmp['user_token'];				
-				}
-					
-			}
-			
-			// Check spam users
-			if (isset($_POST['check_type']) && $_POST['check_type'] === 'users')
-			{
-				$improved_check = ($_POST['improved_check'] == 'true')?true:false;
-				$offset = isset($_POST['offset'])?$_POST['offset']:0;
-				$on_page = isset($_POST['amount'])?$_POST['amount']:2;
-				$output = self::get_spam_users($offset,$on_page,$improved_check);
-			}
-			// Check spam comments
-			if (isset($_POST['check_type']) && $_POST['check_type'] === 'comments')
-			{
-				$improved_check = ($_POST['improved_check'] == 'true')?true:false;
-				$offset = isset($_POST['offset'])?$_POST['offset']:0;
-				$on_page = isset($_POST['amount'])?$_POST['amount']:2;
-				$output = self::get_spam_comments($offset,$on_page,$improved_check);
-			}
-			if (isset($_POST['ct_del_user_ids']))
-			{
-				$spam_users = implode(',',$_POST['ct_del_user_ids']);
-				$output['result']=null;
-				$output['data']=null;
-				try {
-					$this->delete_users($spam_users);
-					$output['result']='success';
-					$output['data']=JText::sprintf('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_USERS_DELDONE', count($_POST['ct_del_user_ids']));
-				}
-				catch (Exception $e){
-					$output['result']='error';
-					$output['data']=$e->getMessage();
+					$output['user_token'] = $result_tmp['user_token'];
 				}
 			}
-			if (isset($_POST['ct_del_comment_ids']))
-			{
-				$spam_comments = implode(',',$_POST['ct_del_comment_ids']);
-				$output['result']=null;
-				$output['data']=null;
-				try {
-					$this->delete_comments($spam_comments);
-					$output['result']='success';
-					$output['data']=JText::sprintf('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_COMMENTS_DELDONE', count($_POST['ct_del_comment_ids']));
-				}
-				catch (Exception $e){
-					$output['result']='error';
-					$output['data']=$e->getMessage();
-				}		
-			}
-			if (isset($_POST['send_connection_report']) && $_POST['send_connection_report'] === 'yes')
-			{
+
+            if ($is_user_delete) {
+                $output = $this->deleteSpamEntity(
+                    'delete_users',
+                   $user_ids,
+                    'PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_USERS_DELDONE');
+            } else if ($is_comment_delete) {
+                $output = $this->deleteSpamEntity(
+                    'delete_comments',
+                    $comment_ids,
+                    'PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_COMMENTS_DELDONE');
+            }
+
+			if (isset($_POST['send_connection_report']) && $_POST['send_connection_report'] === 'yes') {
 				$output['result']=null;
 				$output['data']=null;
 				if ($config['connection_reports']['negative_report'] !== null)
 				{
-					$to  = "welcome@cleantalk.org" ; 
-					$subject = "Connection report for ".$_SERVER['HTTP_HOST']; 
+					$to  = "welcome@cleantalk.org" ;
+					$subject = "Connection report for ".$_SERVER['HTTP_HOST'];
 					$message = ' 
 					<html> 
 						<head> 
@@ -527,24 +515,20 @@ class plgSystemAntispambycleantalk extends JPlugin
 				foreach ($config['connection_reports']['negative_report'] as $key=>$report)
 				{
 					$message.= "<tr><td>".($key+1).".</td><td>".$report->date."</td><td>".$report->page_url."</td><td>".$report->lib_report."</td></tr>";
-				}  
-				$message.='</table></body></html>'; 
+				}
+				$message.='</table></body></html>';
 
 				$headers  = "Content-type: text/html; charset=windows-1251 \r\n";
-				$headers .= "From: ".JFactory::getConfig()->get('mailfrom'); 
-				mail($to, $subject, $message, $headers);   			
+				$headers .= "From: ".JFactory::getConfig()->get('mailfrom');
+				mail($to, $subject, $message, $headers);
 				$output['result']='success';
 				$output['data']='Success.';
 				$save_params['connection_reports'] = array('success' => 0, 'negative'=> 0,'negative_report' => null);
 			}
 
-			if (isset($_POST['dev_insert_spam_users']) && $_POST['dev_insert_spam_users'] === 'yes')
-				$output = self::dev_insert_spam_users();
-
 			$this->saveCTConfig($save_params);
 
-			if ($output !== null)
-			{
+			if ($output !== null) {
 				print json_encode($output);
 				$mainframe=JFactory::getApplication();
 				$mainframe->close();
@@ -553,38 +537,145 @@ class plgSystemAntispambycleantalk extends JPlugin
 		}
     }
 
-    //Delete spam users
-	private function delete_users($user_ids)
-	{
-		if (isset($user_ids))
-		{
-		 	$db = JFactory::getDBO();
-		    $db->setQuery("DELETE FROM `#__users` WHERE id IN (".$user_ids.")");
-		    $result = $db->execute();
-		    $db->setQuery("DELETE FROM `#__user_usergroup_map` WHERE user_id IN (".$user_ids.")"); 	
-		    $result=$db->execute();	
-		    $db->setQuery("SHOW TABLES LIKE '#__jcomments'");
-			$jtable = $db->loadAssocList();
-			if (!empty($jtable))
-			{
-		 	    $db->setQuery("DELETE FROM `#__jcomments` WHERE userid IN (".$user_ids.")"); 	
-			    $result=$db->execute();					
-			}
+    /**
+     * @param string $func
+     * @param array $ids
+     * @param string $msg_locale
+     * @return array
+     */
+    private function deleteSpamEntity($func, $ids, $msg_locale) {
+        $output['result'] = null;
+        $output['data'] = null;
+        try {
+            $this->$func($ids);
+            $output['result']='success';
+            $output['data']=JText::sprintf($msg_locale, count($ids));
+        }
+        catch (Exception $e){
+            $output['result']='error';
+            $output['data']=$e->getMessage();
+        }
+        return $output;
+    }
 
+    /**
+     * Check permissions of user to access spam check and delete users/comments
+     * @param $app
+     * @return void
+     */
+	private function require_spamcheck_access($app)
+	{
+		$user = JFactory::getUser();
+		if ($user->guest || !$user->authorise('core.admin'))
+		{
+			header('Content-Type: text/plain; charset=utf-8', true, 403);
+			$app->close(JText::_('JERROR_ALERTNOAUTHOR'));
+		}
+
+		$token = JSession::getFormToken();
+		if (!isset($_SERVER['REQUEST_METHOD'], $_POST[$token])
+			|| $_SERVER['REQUEST_METHOD'] !== 'POST' || $_POST[$token] !== '1'
+			|| !JSession::checkToken('post'))
+		{
+			header('Content-Type: text/plain; charset=utf-8', true, 403);
+			$app->close(JText::_('JINVALID_TOKEN'));
 		}
 	}
 
-	//Delete spam comments
-	private function delete_comments($comment_ids)
+    /**
+     * Spam search with offset and amount of users/comments to return
+     * @param $app
+     * @param $check_type
+     * @param array $post
+     * @return array
+     */
+	private function handle_spam_search($app, $check_type, $post)
 	{
-		if (isset($comment_ids))
+		$offset = isset($post['offset'])
+			? filter_var($post['offset'], FILTER_VALIDATE_INT, array('options' => array('min_range' => 0)))
+			: 0;
+		$on_page = isset($post['amount'])
+			? filter_var($post['amount'], FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)))
+			: 2;
+		if ($offset === false || $on_page === false)
 		{
-		 	$db = JFactory::getDBO();
-		    $db->setQuery("DELETE FROM `#__jcomments` WHERE id IN (".$comment_ids.")");
-		    $result = $db->execute();
+			header('Content-Type: text/plain; charset=utf-8', true, 400);
+			$app->close(JText::_('JGLOBAL_VALIDATION_FORM_FAILED'));
 		}
 
-	}     
+		$improved_check = isset($post['improved_check']) && $post['improved_check'] === 'true';
+
+		if ($check_type === 'users')
+		{
+			return self::get_spam_users($offset, $on_page, $improved_check);
+		}
+
+		return self::get_spam_comments($offset, $on_page, $improved_check);
+	}
+
+    /**
+     * @param array $ids
+     * @param string|int $max_id
+     * @return array|false
+     */
+	private static function validate_delete_ids($ids, $max_id)
+	{
+		if (!is_array($ids) || !$ids || $ids !== array_values($ids))
+		{
+			return false;
+		}
+
+		// Compare decimal strings so unsigned IDs also work on 32-bit PHP.
+		$max_length = strlen($max_id);
+		foreach ($ids as $id)
+		{
+			if (!is_string($id) || !preg_match('/\A[1-9][0-9]*\z/', $id))
+			{
+				return false;
+			}
+
+			$id_length = strlen($id);
+			if ($id_length > $max_length || ($id_length === $max_length && strcmp($id, $max_id) > 0))
+			{
+				return false;
+			}
+		}
+
+		return $ids;
+	}
+
+    /**
+     * @param array $user_ids
+     * @return void
+     */
+	private function delete_users(array $user_ids)
+	{
+		$ids = implode(',', $user_ids);
+		$db = JFactory::getDBO();
+		$db->setQuery("DELETE FROM `#__users` WHERE id IN (".$ids.")");
+		$db->execute();
+		$db->setQuery("DELETE FROM `#__user_usergroup_map` WHERE user_id IN (".$ids.")");
+		$db->execute();
+		$db->setQuery("SHOW TABLES LIKE '#__jcomments'");
+		$jtable = $db->loadAssocList();
+		if (!empty($jtable))
+		{
+			$db->setQuery("DELETE FROM `#__jcomments` WHERE userid IN (".$ids.")");
+			$db->execute();
+		}
+	}
+
+	/**
+	 * @param array $comment_ids
+	 * @return void
+	 */
+	private function delete_comments(array $comment_ids)
+	{
+		$ids = implode(',', $comment_ids);
+		$db = JFactory::getDBO();
+		$db->setQuery("DELETE FROM `#__jcomments` WHERE id IN (".$ids.")");
+		$db->execute();
+	}
 	/**
 	 * Event triggered after update an extension
 	 *
@@ -592,12 +683,12 @@ class plgSystemAntispambycleantalk extends JPlugin
 	 * @param   int        $extensionId Extension Id
 	 *
 	 * @return void
-	 */    
+	 */
     public function onExtensionAfterUpdate($installer, $extensionId)
     {
 		$config = $this->getCTConfig();
 
-		//Sending agent version	
+		//Sending agent version
 		if(isset($config['apikey']) && $config['apikey'] !== '')
 			CleantalkHelper::api_method_send_empty_feedback($config['apikey'], self::ENGINE);
     }
@@ -605,7 +696,7 @@ class plgSystemAntispambycleantalk extends JPlugin
      * This event is triggered after extension save their settings
      * Joomla 2.5+
      * @access public
-     */        
+     */
 	public function onExtensionAfterSave($name, $data)
 	{
         $app = JFactory::getApplication();
@@ -614,7 +705,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		{
 			if ($data->enabled)
 			{
-				$new_config=json_decode($data->params,true);	
+				$new_config=json_decode($data->params,true);
 				$access_key = trim($new_config['apikey']);
 
 				if (isset($new_config['sfw_enable']) && $new_config['sfw_enable'] == 1 && $access_key != '')
@@ -628,7 +719,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		        $this->saveCTConfig($this->checkIsPaid($access_key,true));
 
 			}
-		}		
+		}
 	}
     /*
     exception for MijoShop ajax calls
@@ -636,8 +727,8 @@ class plgSystemAntispambycleantalk extends JPlugin
     public function exceptionList()
     {
         $option_cmd = JFactory::getApplication()->input->get('option');
-        $task_cmd = JFactory::getApplication()->input->get('task');	
-        $module_cmd = JFactory::getApplication()->input->get('module');	
+        $task_cmd = JFactory::getApplication()->input->get('task');
+        $module_cmd = JFactory::getApplication()->input->get('module');
         $method_cmd = JFactory::getApplication()->input->get('method');
 
     	if( (@$_GET['option']=='com_mijoshop' && @$_GET['route']=='api/customer') ||
@@ -657,7 +748,7 @@ class plgSystemAntispambycleantalk extends JPlugin
     		return true;
 
     	return false;
-    	
+
     }
 
     /**
@@ -683,10 +774,10 @@ class plgSystemAntispambycleantalk extends JPlugin
 
         return null;
     }
-    
+
     public function onAfterRender(){
-		
-    	$config = $this->getCTConfig();	
+
+    	$config = $this->getCTConfig();
 
     	if($config['tell_about_cleantalk'] == 1 && strpos($_SERVER['REQUEST_URI'],'/administrator/') === false){
     		if ($config['spam_count'] > 0)
@@ -704,13 +795,13 @@ class plgSystemAntispambycleantalk extends JPlugin
 			{
 				$documentbody = JFactory::getApplication()->getBody();
 				$documentbody = str_replace ("</footer>", $code." </footer>", $documentbody);
-				JFactory::getApplication()->setBody($documentbody);	
+				JFactory::getApplication()->setBody($documentbody);
 
 			}
 		}
 
     }
-    
+
     /**
      * Save user registration request_id
      * @access public
@@ -720,42 +811,42 @@ class plgSystemAntispambycleantalk extends JPlugin
     {
     	$config = $this->getCTConfig();
     	$user = JFactory::getUser();
-		$app = JFactory::getApplication();	
+		$app = JFactory::getApplication();
 		$document = JFactory::getDocument();
 
 		// Version comparsion
 		if(!version_compare(JVERSION, '3', 'ge'))
-		{			
+		{
 			$buf=$document->getHeadData();
 			$is_jquery=false;
-			foreach($buf['scripts'] as $key=>$value )				
+			foreach($buf['scripts'] as $key=>$value )
 				if(stripos($key,'jquery')!==false)
-					$is_jquery=true;				
+					$is_jquery=true;
 			if(!$is_jquery)
 				$document->addScript(Juri::root()."plugins/system/antispambycleantalk/jquery-1.11.2.min.js");
-			
+
 			$document->addScriptDeclaration("jQuery.noConflict();");
 			$document->addScriptDeclaration("var ct_joom25=true;");
-			
+
 		}
 		else
 		{
 			JHtml::_('jquery.framework');
 			$document->addScriptDeclaration("var ct_joom25=false;");
-		}	
+		}
 
 		if ($app->isSite())
-		{			
-	        $this->sfw_check();			
-			$this->ct_cookie();	
+		{
+	        $this->sfw_check();
+			$this->ct_cookie();
 			$document->addScript(JURI::root(true)."/plugins/system/antispambycleantalk/js/ct-functions.js?".time());
-			$document->addScriptDeclaration('ctSetCookie("ct_checkjs", "'.$this->cleantalk_get_checkjs_code().'", "0");');			
+			$document->addScriptDeclaration('ctSetCookie("ct_checkjs", "'.$this->cleantalk_get_checkjs_code().'", "0");');
 			if ($config['check_external'])
 				$document->addScript(JURI::root(true)."/plugins/system/antispambycleantalk/js/ct-external.js?".time());
 		}
 
     	if($user->get('isRoot'))
-    	{			
+    	{
 			if($app->isAdmin())
 			{
 				$temp_config = $this->checkIsPaid($config['apikey']);
@@ -777,6 +868,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 				$document->addScriptDeclaration('
 					//Control params
 					var ct_key_is_ok = "'.$config['ct_key_is_ok'].'",
+						ct_spamcheck_token = '.json_encode(JSession::getFormToken()).',
 						cleantalk_domain="'.$_SERVER['HTTP_HOST'].'",
 						cleantalk_mail="'.$adminmail.'",
 						ct_ip_license = "'.$config['ip_license'].'",
@@ -825,15 +917,15 @@ class plgSystemAntispambycleantalk extends JPlugin
 				//Admin JS and CSS
 				$document->addScript(JURI::root(true)."/plugins/system/antispambycleantalk/js/ct-settings.js?".time());
 				$document->addStyleSheet(JURI::root(true)."/plugins/system/antispambycleantalk/css/ct-settings.css?".time());
-				
+
 				if($config['show_review'] == 1 && $app->input->get('layout') == 'edit' && $app->input->get('extension_id') == $this->_id)
 				{
 					$document->addScriptDeclaration('var ct_show_feedback=true;');
 					$document->addScriptDeclaration('var ct_show_feedback_mes="'.JText::_('PLG_SYSTEM_CLEANTALK_FEEDBACKLINK').'";');
 				}
 				else
-					$document->addScriptDeclaration('var ct_show_feedback=false;');	
-														
+					$document->addScriptDeclaration('var ct_show_feedback=false;');
+
 			}
 			if(isset($notice))
 				JFactory::getApplication()->enqueueMessage($notice,'notice');
@@ -846,14 +938,14 @@ class plgSystemAntispambycleantalk extends JPlugin
      * @access public
      * @since 1.5
      */
-    public function onAfterRoute() 
+    public function onAfterRoute()
     {
         $app = JFactory::getApplication();
 
         $option_cmd = $app->input->get('option');
         $view_cmd = $app->input->get('view');
         $task_cmd = $app->input->get('task');
-        $page_cmd = $app->input->get('page');        
+        $page_cmd = $app->input->get('page');
         $config = $this->getCTConfig();
         $ver = new JVersion();
 
@@ -868,9 +960,9 @@ class plgSystemAntispambycleantalk extends JPlugin
                 }
             }
             if ($option_cmd == 'com_virtuemart') {
-                if ($task_cmd == 'registercartuser' 
+                if ($task_cmd == 'registercartuser'
                     || $task_cmd == 'registercheckoutuser'
-                    || $task_cmd == 'saveUser' 
+                    || $task_cmd == 'saveUser'
                     || $page_cmd == 'shop.registration'
                     || $page_cmd == 'checkout.index'
                     ) {
@@ -893,12 +985,12 @@ class plgSystemAntispambycleantalk extends JPlugin
                 if ($task_cmd == 'editaddresscart') {
                     $document = JFactory::getDocument();
                     $document->addScriptDeclaration($this->fillRegisterFormScriptHTML('userForm'));
-                } elseif ($task_cmd == 'registercartuser' 
-                    || $task_cmd == 'registercheckoutuser' 
+                } elseif ($task_cmd == 'registercartuser'
+                    || $task_cmd == 'registercheckoutuser'
                     || $task_cmd == 'checkout' // OPC
                     ) {
                      $this->moderateUser();
-                } 
+                }
 
             }
         }
@@ -920,26 +1012,26 @@ class plgSystemAntispambycleantalk extends JPlugin
 			                'post_info' => json_encode($post_info),
 			            )
 	        		);
-		            if ($ctResponse) 
+		            if ($ctResponse)
 		            {
-				        if (!empty($ctResponse) && is_array($ctResponse)) 
+				        if (!empty($ctResponse) && is_array($ctResponse))
 				        {
-				            if ($ctResponse['errno'] != 0) 
+				            if ($ctResponse['errno'] != 0)
 				                $this->sendAdminEmail("CleanTalk. Can't verify search form!", $ctResponse['comment']);
-							else 
+							else
 							{
 				                if ($ctResponse['allow'] == 0)
 				                {
 				            		$error_tpl=file_get_contents(dirname(__FILE__)."/error.html");
-									print str_replace('%ERROR_TEXT%',$ctResponse['comment'],$error_tpl);	
-									die();		                				
-			                    	                	
+									print str_replace('%ERROR_TEXT%',$ctResponse['comment'],$error_tpl);
+									die();
+
 				                }
 			                }
 		                }
-	                }	        		
+	                }
 	        	}
-	        }        	
+	        }
         }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST')
@@ -954,35 +1046,35 @@ class plgSystemAntispambycleantalk extends JPlugin
 	        $sender_nickname = null;
 			$post_info = array(
 				'post_url'     => isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '',
-			);     
+			);
 			if ($app->input->get('option') == 'com_rsform')
 				$post_info['comment_type'] = 'contact_form_joomla_rsform';
 			if ($app->input->get('option') == 'com_baforms')
 				$post_info['comment_type'] = 'contact_form_joomla_balbooa';
 			if ($app->input->get('option') == 'com_acym' || $app->input->get('option') == 'com_acymailing')
-				$post_info['comment_type'] = 'contact_form_joomla_acymailing';				
+				$post_info['comment_type'] = 'contact_form_joomla_acymailing';
 			if ($app->input->get('option') == 'com_virtuemart' && $app->input->get('task') == 'savecheckoutuser')
 				$post_info['comment_type'] = 'order';
 
 	        //Rapid
-	        if (isset($_POST['rp_email'])){ 
+	        if (isset($_POST['rp_email'])){
 	            $sender_email = $_POST['rp_email'];
 
 	            if (isset($_POST["rp_subject"]))
 	                $message = $_POST["rp_subject"];
-	            
+
 	            if (isset($_POST['rp_message']))
 	                $message .= ' ' . $_POST['rp_message'];
 	            $post_info['comment_type'] = 'contact_form_joomla_rapid';
 	        } //VTEM Contact
-	        elseif (isset($_POST["vcontact_email"])) { 
+	        elseif (isset($_POST["vcontact_email"])) {
 	            $sender_email = $_POST['vcontact_email'];
 	            if (isset($_POST["vcontact_subject"]))
 	                $message = $_POST["vcontact_subject"];
 
 	            if (isset($_POST["vcontact_message"]))
 	                $message .= ' ' . $_POST["vcontact_message"];
-	            
+
 	            if (isset($_POST["vcontact_name"]))
 	                $sender_nickname = $_POST["vcontact_name"];
 	            $post_info['comment_type'] = 'contact_form_joomla_vtem';
@@ -1020,13 +1112,13 @@ class plgSystemAntispambycleantalk extends JPlugin
 				$sender_email = JFactory::getUser()->email;
 				$sender_nickname = JFactory::getUser()->username;
 				$message = isset($_POST['comment']) ? $_POST['comment'] : '';
-			}	        
+			}
 	        // Genertal test for any forms or form with custom fields
 	        elseif ($config['general_contact_forms_test'] ||
-	        	$config['check_external'] || 
+	        	$config['check_external'] ||
 	        	$app->input->get('option') == 'com_rsform' ||
 	        	$app->input->get('option') == 'com_virtuemart' ||
-	        	$app->input->get('option') == 'com_baforms' || 
+	        	$app->input->get('option') == 'com_baforms' ||
 	        	$app->input->get('option') == 'com_acym' ||
 	        	$app->input->get('option') == 'com_acymailing' )
 	        {
@@ -1045,7 +1137,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 	        if (!$this->exceptionList() && (trim($sender_email) !='' || $config['check_all_post']) && !empty($_POST) && empty($_FILES))
 	        {
 				if (!isset($post_info['comment_type']))
-					$post_info['comment_type'] = 'feedback_general_contact_form';	        	
+					$post_info['comment_type'] = 'feedback_general_contact_form';
 	        	$ctResponse = self::ctSendRequest(
 		            'check_message', array(
 		                'sender_nickname' => $sender_nickname,
@@ -1054,13 +1146,13 @@ class plgSystemAntispambycleantalk extends JPlugin
 		                'post_info' => json_encode($post_info),
 		            )
 	        	);
-	            if ($ctResponse) 
+	            if ($ctResponse)
 	            {
-			        if (!empty($ctResponse) && is_array($ctResponse)) 
+			        if (!empty($ctResponse) && is_array($ctResponse))
 			        {
-			            if ($ctResponse['errno'] != 0) 
+			            if ($ctResponse['errno'] != 0)
 			                $this->sendAdminEmail("CleanTalk. Can't verify feedback message!", $ctResponse['comment']);
-						else 
+						else
 						{
 			                if ($ctResponse['allow'] == 0)
 			                {
@@ -1072,10 +1164,10 @@ class plgSystemAntispambycleantalk extends JPlugin
 			                	}
 			                	else {
 				            		$error_tpl=file_get_contents(dirname(__FILE__)."/error.html");
-									print str_replace('%ERROR_TEXT%',$ctResponse['comment'],$error_tpl);	
-									die();		                		
+									print str_replace('%ERROR_TEXT%',$ctResponse['comment'],$error_tpl);
+									die();
 			                	}
-		                    	                	
+
 			                }
 			                elseif ($ctResponse['allow'] == 1 && $config['check_external'] && isset($_POST['ct_action'], $_POST['ct_method']))
 			                {
@@ -1094,15 +1186,15 @@ class plgSystemAntispambycleantalk extends JPlugin
 									}
 									document.forms[0].submit();
 								</script>";
-								die();			                	
-			                } 
+								die();
+			                }
 
 			            }
-			        } 
+			        }
 	            }
-	        }        	
-        } 
-            
+	        }
+        }
+
 
     }
 
@@ -1118,7 +1210,7 @@ class plgSystemAntispambycleantalk extends JPlugin
      * @since 1.5
      */
     public function onValidateContact(&$contact, &$data) {
-    	
+
         $session = JFactory::getSession();
 
         $ver = new JVersion();
@@ -1135,7 +1227,7 @@ class plgSystemAntispambycleantalk extends JPlugin
             $subject_key = 'contact_subject';
             $message_key = 'contact_message';
         }
-        
+
         $post_info['comment_type'] = 'feedback';
         $post_info = json_encode($post_info);
         if ($post_info === false)
@@ -1167,7 +1259,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 	                    return new Exception($res_str); // $res_str not used in com_contact code - see source :(
 	                }
 	            }
-	        }        	
+	        }
         }
 
     }
@@ -1194,7 +1286,7 @@ class plgSystemAntispambycleantalk extends JPlugin
       onJCommentsUserAfterBan
 
      */
-    
+
     /**
      * onJCommentsFormAfterDisplay trigger
      * @access public
@@ -1203,7 +1295,7 @@ class plgSystemAntispambycleantalk extends JPlugin
      */
     public function onJCommentsFormAfterDisplay() {
         $this->JCReady = true;
-        return null; 
+        return null;
     }
 
     /**
@@ -1214,21 +1306,21 @@ class plgSystemAntispambycleantalk extends JPlugin
      * @since 1.5
      */
     public function onJCommentsCommentBeforeAdd(&$comment) {
-        
+
         $config = $this->getCTConfig();
-        
+
         $session = JFactory::getSession();
 
         // set new time because onJCommentsFormAfterDisplay worked only once
         // and formtime in session need to be renewed between ajax posts
-        
-        $post_info['comment_type'] = 'comment'; 
-        $post_info['post_url'] = $session->get('cleantalk_current_page'); 
+
+        $post_info['comment_type'] = 'comment';
+        $post_info['post_url'] = $session->get('cleantalk_current_page');
         $post_info = json_encode($post_info);
         if ($post_info === false) {
             $post_info = '';
         }
-        
+
         $plugin_groups = array();
         $param_groups = $this->params->get('groups');
         if (is_array($param_groups)) {
@@ -1253,7 +1345,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 
         foreach ($user_groups as $group) {
             if (in_array($group, $plugin_groups)) {
-                
+
                 $example = null;
                 if ($config['relevance_test'] !== '') {
                     switch ($comment->object_group) {
@@ -1279,7 +1371,7 @@ class plgSystemAntispambycleantalk extends JPlugin
                     $db->setQuery($query);
                     $prevComments = $db->loadResultArray();
                     $prevComments = $prevComments == NULL ? '' : implode("\n\n", $prevComments);
-                    
+
                     $example = $baseText . "\n\n\n\n" . $prevComments;
                 }
 
@@ -1302,13 +1394,13 @@ class plgSystemAntispambycleantalk extends JPlugin
 							if ($ctResponse['stop_queue'] === 1)
 							{
 						     	JCommentsAJAX::showErrorMessage($ctResponse['comment'], 'comment');
-						    	return false;                 		
+						    	return false;
 							}
-							$comment->published = false;  
+							$comment->published = false;
 
 						}
 					}
-               	
+
                 }
                 return true;
             } //if(in_array($group, $plugin_groups))
@@ -1329,9 +1421,9 @@ class plgSystemAntispambycleantalk extends JPlugin
             $session = JFactory::getSession();
             $data = $session->get('ct_register_form_data');
         }
-       
+
         $str = "\n";
-        
+
         // setTimeout to fill form under Joomla 1.5
         $str .= 'window.onload = window.setTimeout(\'fillHide()\', 1000); function fillHide() {';
 
@@ -1339,7 +1431,7 @@ class plgSystemAntispambycleantalk extends JPlugin
         $str .= 'if(form){' . "\n";
         if (!empty($data)) {
             foreach ($data as $key => $val) {
-                
+
                 // Skip data for JavaScript test
                 if (preg_match('/^ct_checkjs/', $key))
                     continue;
@@ -1425,7 +1517,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 
 	                        if ($u->getHost() == $u_opc->getHost()) {
 	                            $app->redirect(base64_decode($_POST['return']));
-	                            die;    
+	                            die;
 	                        }
 	                    }
 
@@ -1442,7 +1534,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 	                $session->set('register_email', $post_email);
 	                $session->set('ct_request_id', $hash);
 	            }
-	        }        	
+	        }
         }
 
     }
@@ -1450,7 +1542,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 
     private function sendAdminEmail($subject, $message, $is_html = false) {
         $app = JFactory::getApplication();
-        
+
         $mail = JFactory::getMailer();
         $mail->addRecipient($app->getCfg('mailfrom'));
         $mail->setSender(array($app->getCfg('mailfrom'), $app->getCfg('fromname')));
@@ -1460,7 +1552,7 @@ class plgSystemAntispambycleantalk extends JPlugin
         $sent = $mail->Send();
     }
 
-    private function ctSendRequest($method, $params) 
+    private function ctSendRequest($method, $params)
     {
 		// Don't send request if current url is in exclusions list
 		$url_exclusion = CleantalkCustomConfig::get_url_exclusions();
@@ -1476,11 +1568,11 @@ class plgSystemAntispambycleantalk extends JPlugin
 			return;
 
         $config = $this->getCTConfig();
-        
 
-        if ($config['skip_registered_users'] && !JFactory::getUser()->guest)	
-        	return;	
-        
+
+        if ($config['skip_registered_users'] && !JFactory::getUser()->guest)
+        	return;
+
         $ct_request = new CleantalkRequest;
 
         foreach ($params as $k => $v) {
@@ -1488,8 +1580,8 @@ class plgSystemAntispambycleantalk extends JPlugin
         }
 
         $ct_request->auth_key = $config['apikey'];
-        $ct_request->agent = self::ENGINE; 
-        $ct_request->submit_time = $this->submit_time_test();        
+        $ct_request->agent = self::ENGINE;
+        $ct_request->submit_time = $this->submit_time_test();
         $ct_request->sender_ip = CleantalkHelper::ip_get(array('real'), false);
         $ct_request->x_forwarded_for = CleantalkHelper::ip_get(array('x_forwarded_for'), false);
         $ct_request->x_real_ip       = CleantalkHelper::ip_get(array('x_real_ip'), false);
@@ -1502,7 +1594,7 @@ class plgSystemAntispambycleantalk extends JPlugin
         $ct->work_url = $config['work_url'];
         $ct->server_ttl = $config['server_ttl'];
         $ct->server_changed = $config['server_changed'];
-        
+
         switch ($method) {
             case 'check_message':
                 $result = $ct->isAllowMessage($ct_request);
@@ -1520,9 +1612,9 @@ class plgSystemAntispambycleantalk extends JPlugin
         if ($ct->server_change) {
             self::dbSetServer($ct->work_url, $ct->server_ttl, time());
         }
-        // Result should be an 	associative array 
+        // Result should be an 	associative array
         $result = json_decode(json_encode($result), true);
-        
+
         $connection_reports = $config['connection_reports'];
         if(isset($result['errno']) && intval($result['errno']) !== 0 && intval($ct_request->js_on)==1)
         {
@@ -1543,7 +1635,7 @@ class plgSystemAntispambycleantalk extends JPlugin
         }
         if (isset($result['errno']) && intval($result['errno']) === 0 && $result['errstr'] == '')
         	$connection_reports['success']++;
-        
+
 		$save_params['connection_reports'] = $connection_reports;
 		$this->saveCTConfig($save_params);
 
@@ -1551,10 +1643,10 @@ class plgSystemAntispambycleantalk extends JPlugin
     }
 
     /**
-     * Interface to get CT options 
-     * @return array 
+     * Interface to get CT options
+     * @return array
      */
-    private function getCTConfig() 
+    private function getCTConfig()
     {
         $plugin = JPluginHelper::getPlugin($this->_type, $this->_name);
   		$jreg = new JRegistry($plugin->params);
@@ -1563,7 +1655,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		$config['renew'] = intval($jreg->get('renew', 0));
 		$config['trial'] = intval($jreg->get('trial', 0));
 		$config['user_token'] = $jreg->get('user_token', '');
-		$config['spam_count'] = intval($jreg->get('spam_count',0));	
+		$config['spam_count'] = intval($jreg->get('spam_count',0));
 		$config['moderate_ip'] = intval($jreg->get('moderate_ip',0));
 		$config['moderate'] = intval($jreg->get('moderate',0));
 		$config['show_review'] = intval($jreg->get('show_review',0));
@@ -1571,8 +1663,8 @@ class plgSystemAntispambycleantalk extends JPlugin
 		$config['license_trial'] = intval($jreg->get('license_trial',0));
 		$config['valid'] = intval($jreg->get('valid', 0));
 		$config['auto_update_app'] = intval($jreg->get('auto_update_app', 0));
-		$config['show_auto_update_notice'] = intval($jreg->get('show_auto_update_notice', 0));	
-		$config['ip_license'] = intval($jreg->get('ip_license',0));	
+		$config['show_auto_update_notice'] = intval($jreg->get('show_auto_update_notice', 0));
+		$config['ip_license'] = intval($jreg->get('ip_license',0));
 
 		$config['apikey'] = trim($jreg->get('apikey', ''));
 		$config['ct_key_is_ok'] = intval($jreg->get('ct_key_is_ok',0));
@@ -1599,8 +1691,8 @@ class plgSystemAntispambycleantalk extends JPlugin
 		$config['js_keys'] = json_decode(json_encode($jreg->get('js_keys',array())),true);
 		$config['js_keys_store_days'] = intval($jreg->get('js_keys_store_days',14));
 		$config['js_key_lifetime'] = intval($jreg->get('js_key_lifetime',86400));
-		$config['show_review_done'] = intval($jreg->get('show_review_done',0));		
-		$config['remote_calls'] = json_decode(json_encode($jreg->get('remote_calls',array('close_renew_banner' => array('last_call' => 0),'sfw_update' => array('last_call' => 0),'sfw_send_logs' => array('last_call' => 0),'update_plugin' =>array('last_call' => 0)))),true);						
+		$config['show_review_done'] = intval($jreg->get('show_review_done',0));
+		$config['remote_calls'] = json_decode(json_encode($jreg->get('remote_calls',array('close_renew_banner' => array('last_call' => 0),'sfw_update' => array('last_call' => 0),'sfw_send_logs' => array('last_call' => 0),'update_plugin' =>array('last_call' => 0)))),true);
 		$config['connection_reports']= json_decode(json_encode($jreg->get('connection_reports',array('success' => 0, 'negative'=> 0,'negative_report' => null))),true);
 
         return $config;
@@ -1613,7 +1705,7 @@ class plgSystemAntispambycleantalk extends JPlugin
      * $ct_server_changed
      * @return null
      */
-    private function dbSetServer($ct_work_url, $ct_server_ttl, $ct_server_changed) 
+    private function dbSetServer($ct_work_url, $ct_server_ttl, $ct_server_changed)
     {
 		$save_params['work_url'] = $ct_work_url;
 		$save_params['server_ttl'] = $ct_server_ttl;
@@ -1621,7 +1713,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 
 		$this->saveCTConfig($save_params);
     }
-  
+
     /**
     * Get value of $ct_checkjs
     * JavaScript avaibility test.
@@ -1645,48 +1737,48 @@ class plgSystemAntispambycleantalk extends JPlugin
         $option_cmd = JFactory::getApplication()->input->get('option');
         // Return null if ct_checkjs is not set, because VirtueMart not need strict JS test
         if (!isset($data['ct_checkjs']) && $option_cmd = 'com_virtuemart')
-           $checkjs = null; 
-        
+           $checkjs = null;
+
         return $checkjs;
     }
-    
+
     /**
-     * Valids email 
-     * @return bool 
+     * Valids email
+     * @return bool
      * @since 1.5
      */
-    private function validEmail($string) 
+    private function validEmail($string)
     {
         if (!isset($string) || !is_string($string)) {
             return false;
         }
-        
-        return preg_match("/^\S+@\S+$/i", $string); 
+
+        return preg_match("/^\S+@\S+$/i", $string);
     }
-    
+
     /**
-     * Validate form submit time 
+     * Validate form submit time
      *
      */
-    private function submit_time_test() 
+    private function submit_time_test()
     {
     	return $this->ct_cookies_test() ? time() - intval($_COOKIE['ct_timestamp']) : null;
     }
-    
+
     /**
-     * Inner function - Default data array for senders 
-     * @return array 
+     * Inner function - Default data array for senders
+     * @return array
      */
-    private function get_sender_info() 
+    private function get_sender_info()
     {
         $page_set_timestamp = (isset($_COOKIE['ct_ps_timestamp']) ? $_COOKIE['ct_ps_timestamp'] : 0);
         $js_timezone = (isset($_COOKIE['ct_timezone']) ? $_COOKIE['ct_timezone'] : '');
         $first_key_timestamp = (isset($_COOKIE['ct_fkp_timestamp']) ? $_COOKIE['ct_fkp_timestamp'] : '');
-        $pointer_data = (isset($_COOKIE['ct_pointer_data']) ? json_decode($_COOKIE['ct_pointer_data']) : '');  
+        $pointer_data = (isset($_COOKIE['ct_pointer_data']) ? json_decode($_COOKIE['ct_pointer_data']) : '');
         $cms_lang = strtolower(explode("-", reset(JFactory::getLanguage()->getTag())));
 
         $config = $this->getCTConfig();
-        
+
         $sender_info = array(
             'REFFERRER' => (isset($_SERVER['HTTP_REFERER']))?htmlspecialchars((string) $_SERVER['HTTP_REFERER']):null,
             'post_url' => (isset($_SERVER['HTTP_REFERER']))?htmlspecialchars((string) $_SERVER['HTTP_REFERER']):null,
@@ -1694,9 +1786,9 @@ class plgSystemAntispambycleantalk extends JPlugin
             'js_timezone' => $js_timezone,
             'mouse_cursor_positions' => $pointer_data,
             'key_press_timestamp' => $first_key_timestamp,
-            'page_set_timestamp' => $page_set_timestamp,            
+            'page_set_timestamp' => $page_set_timestamp,
             'direct_post' => $this->ct_direct_post,
-            'cookies_enabled' => $this->ct_cookies_test(), 
+            'cookies_enabled' => $this->ct_cookies_test(),
             'ct_options'=>json_encode($config),
             'REFFERRER_PREVIOUS' => isset($_COOKIE['ct_prev_referer'])?$_COOKIE['ct_prev_referer']:null,
             'fields_number'   => sizeof($_POST),
@@ -1711,11 +1803,11 @@ class plgSystemAntispambycleantalk extends JPlugin
 	 * Sets test cookie with all other cookies
 	 */
 	private function ct_cookie(){
-		
+
 		if (!headers_sent())
 		{
 			$config = $this->getCTConfig();
-			
+
 			// Cookie names to validate
 			$cookie_test_value = array(
 				'cookies_names' => array(),
@@ -1733,32 +1825,32 @@ class plgSystemAntispambycleantalk extends JPlugin
 	            setcookie('ct_prev_referer', $_SERVER['HTTP_REFERER'], 0, '/');
 	            $cookie_test_value['cookies_names'][] = 'ct_prev_referer';
 	            $cookie_test_value['check_value'] .= $_SERVER['HTTP_REFERER'];
-	        }			
+	        }
 
 			// Cookies test
 			$cookie_test_value['check_value'] = md5($cookie_test_value['check_value']);
-			setcookie('ct_cookies_test', json_encode($cookie_test_value), 0, '/');			
+			setcookie('ct_cookies_test', json_encode($cookie_test_value), 0, '/');
 		}
 
 	}
 
 	/**
-	 * Cookies test for sender 
+	 * Cookies test for sender
 	 * @return null|0|1;
 	 */
 	private function ct_cookies_test()
 	{
 		$config = $this->getCTConfig();
-		
+
 		if(isset($_COOKIE['ct_cookies_test'])){
-			
+
 			$cookie_test = json_decode(stripslashes($_COOKIE['ct_cookies_test']), true);
-			
+
 			$check_srting = $config['apikey'];
 			foreach($cookie_test['cookies_names'] as $cookie_name){
 				$check_srting .= isset($_COOKIE[$cookie_name]) ? $_COOKIE[$cookie_name] : '';
 			} unset($cokie_name);
-			
+
 			if($cookie_test['check_value'] == md5($check_srting)){
 				return 1;
 			}else{
@@ -1767,54 +1859,55 @@ class plgSystemAntispambycleantalk extends JPlugin
 		}else{
 			return null;
 		}
-	}    
+	}
 	private function get_spam_comments($offset=0,$on_page=20,$improved_check =false)
 	{
 		$db = JFactory::getDBO();$config = $this->getCTConfig();
         $output['result']=null;
         $output['data']=null;
-        $data = array();$spam_comments=array();        
+        $data = array();$spam_comments=array();
 		$db->setQuery("SHOW TABLES LIKE '%jcomments'");
-		$improved_check = ($_POST['improved_check'] == 'true')?true:false;
 		$amount = $on_page;
-	    $last_id = $offset;		
+		$last_id = $offset;
 		$jtable = $db->loadAssocList();
 		if (empty($jtable))
 		{
         	$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_JCOMMENTSNOTINSTALLED');
-        	$output['result'] = 'error';  				
+        	$output['result'] = 'error';
 		}
-        else 
+        else
         {
+        	$query = $db->getQuery(true)
+        		->select('*')
+        		->from($db->quoteName('#__jcomments'));
         	while (count($spam_comments)<$on_page)
         	{
         		if ($last_id>0)
         		{
         			$offset=0;
-        			$db->setQuery("SELECT * FROM `#__jcomments` WHERE id > ".$last_id." LIMIT ".$offset.", ".$amount);
         		}
-	            $db->setQuery("SELECT * FROM `#__jcomments` LIMIT ".$offset.", ".$amount);
-	            $comments = $db->loadAssocList();   
+	            $db->setQuery($query, $offset, $amount);
+	            $comments = $db->loadAssocList();
 	            if (empty($comments))
-	            	break;         	
+	            	break;
 	            foreach ($comments as $comment)
 	            {
 	            	if ($improved_check)
 	            	{
 		            	$curr_date = (substr($comment['date'], 0, 10) ? substr($comment['date'], 0, 10) : '');
 		            	$data[$curr_date][] = !empty($comment['ip']) ? $comment['ip'] : null;
-		            	$data[$curr_date][] = !empty($comment['email']) ? $comment['email'] : null;            		
+		            	$data[$curr_date][] = !empty($comment['email']) ? $comment['email'] : null;
 	            	}
 	            	else {
 	            		$data[] = !empty($comment['ip']) ? $comment['ip'] : null;
-	            		$data[] = !empty($comment['email']) ? $comment['email'] : null;     
+	            		$data[] = !empty($comment['email']) ? $comment['email'] : null;
 	            	}
 
 	            }
 	            if (count($data) == 0)
 	            {
 	            	$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_NOCOMMENTSTOCHECK');
-	            	$output['result'] = 'error';  	            	  
+	            	$output['result'] = 'error';
 	            }
 	            else
 	            {
@@ -1840,8 +1933,8 @@ class plgSystemAntispambycleantalk extends JPlugin
 		       				elseif ($result['error_message'] == 'Service disabled, please go to Dashboard https://cleantalk.org/my?product_id=1')
 		       					$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_BADKEY_DISABLED');
 		       				elseif ($result['error_message'] == 'Calls limit exceeded, method name spam_check_cms().')
-		       					$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_CALLS_LIMIT_EXCEEDED');		       			
-			       			else $output['data'] = $result['error_message'];	       			
+		       					$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_CALLS_LIMIT_EXCEEDED');
+			       			else $output['data'] = $result['error_message'];
 			       			$output['result']='error';
 			       		}
 			       		else
@@ -1857,32 +1950,32 @@ class plgSystemAntispambycleantalk extends JPlugin
 
 		       						}
 		       					}
-		       				}    			
-			       		}	            		
+		       				}
+			       		}
 	            	}
-	            	
+
 	            }
 			    $offset+=$amount;
 			    $amount = $on_page-count($spam_comments);
 			    if (count($comments)<$on_page)
-			    	break;	                     		
+			    	break;
         	}
         	if ($output['result'] != 'error')
         	{
 		       	if (count($spam_comments)>0)
 		       	{
 		        	$output['data']['spam_comments']=$spam_comments;
-			        $output['result']='success';       				
+			        $output['result']='success';
 		       	}
-		       	else 
+		       	else
 		       	{
 		       		$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_NOCOMMENTSFOUND');
-		 			$output['result']='error';        					
-		       	} 	            		
-        	}        	
-          	
+		 			$output['result']='error';
+		       	}
+        	}
+
         }
-        return $output;      				
+        return $output;
 	}
 	private function get_spam_users($offset=0, $on_page = 20, $improved_check = false)
 	{
@@ -1892,24 +1985,29 @@ class plgSystemAntispambycleantalk extends JPlugin
 	    $output['data']=null;
 	    $amount = $on_page;
 	    $last_id = $offset;
+	    $query = $db->getQuery(true)
+	    	->select('*')
+	    	->from($db->quoteName('#__users'));
+	    if ($last_id > 0) {
+	    	$query->where($db->quoteName('id') . ' > ' . (int) $last_id);
+	    }
 	    while(count($spam_users)<$on_page)
 	    {
 	    	if ($last_id>0){
 	    		$offset=0;
-	    		$db->setQuery("SELECT * FROM `#__users` WHERE id > ".$last_id." LIMIT ".$offset.", ".$amount);
 	    	}
-	    	else $db->setQuery("SELECT * FROM `#__users` LIMIT ".$offset.", ".$amount);		    
+	    	$db->setQuery($query, $offset, $amount);
 		    $users = $db->loadAssocList();
 		    if (empty($users))
 		    	break;
 		    foreach ($users as $user_index => $user)
 		    {
-		    	if ($improved_check) 
+		    	if ($improved_check)
 		    	{
-			    	$curr_date = (substr($user['registerDate'], 0, 10) ? substr($user['registerDate'], 0, 10) : '');	
-				    $data[$curr_date][] = !empty($user['email']) ? $user['email'] : null;    		
+			    	$curr_date = (substr($user['registerDate'], 0, 10) ? substr($user['registerDate'], 0, 10) : '');
+				    $data[$curr_date][] = !empty($user['email']) ? $user['email'] : null;
 		    	}
-		    	else 
+		    	else
 		    		$data[] = !empty($user['email']) ? $user['email'] : null;
 
 		    }
@@ -1918,7 +2016,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		    	$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_NOUSERSTOCHECK');
 		    	$output['result'] = 'error';
 		    }
-		    else 
+		    else
 		    {
 
 		    	if ($improved_check)
@@ -1933,7 +2031,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		    	{
 		    		$values = implode(',', $data);
 		        	$result=CleantalkHelper::api_method__spam_check_cms($config['apikey'], $values);
-		    	}		    		
+		    	}
 		    	if ($result)
 		    	{
 		       		if (isset($result['error_message']))
@@ -1944,7 +2042,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		       				$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_BADKEY_DISABLED');
 		       			elseif ($result['error_message'] == 'Calls limit exceeded, method name spam_check_cms().')
 		       				$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_CALLS_LIMIT_EXCEEDED');
-		       			else $output['data'] = $result['error_message'];	       			
+		       			else $output['data'] = $result['error_message'];
 		       			$output['result']='error';
 		       		}
 		       		else
@@ -1958,15 +2056,15 @@ class plgSystemAntispambycleantalk extends JPlugin
 	       							if ($user['email']==$mail && count($spam_users) < $on_page)
 	       							{
 		       							if ($user['lastvisitDate'] == '0000-00-00 00:00:00')
-		       								$user['lastvisitDate'] = '-';			       								
+		       								$user['lastvisitDate'] = '-';
 		       							$spam_users[]=$user;
 	       							}
 	       						}
 	       					}
 	       				}
-		       		}		    		
+		       		}
 		    	}
-	           		
+
 
 		    }
 		    $offset+=$amount;
@@ -1979,53 +2077,28 @@ class plgSystemAntispambycleantalk extends JPlugin
 	       	if (count($spam_users)>0)
 	       	{
 	        	$output['data']['spam_users']=$spam_users;
-		        $output['result']='success';       				
+		        $output['result']='success';
 	       	}
-	       	else 
+	       	else
 	       	{
             	$output['data'] = JText::_('PLG_SYSTEM_CLEANTALK_JS_PARAM_SPAMCHECK_NOUSERSFOUND');
 	       		$output['result']='error';
-	       	}              		
-    	}	   	
-	    return $output;      
+	       	}
+    	}
+	    return $output;
 	}
-	private function dev_insert_spam_users()
-	{
-        $db = JFactory::getDBO();
-        $prefix = $db->getPrefix();
-        $query = "INSERT INTO `#__users` (name,username,email,registerDate,lastvisitDate,params,lastResetTime) VALUES ";
-        for ($i=1;$i<=30;$i++)
-        {
-        	$row="(";
-	        $row.="'spam_user$i',";
-	        $row.="'spam_user$i',";
-	        $row.="'s@cleantalk.org',";
-	        $row.="'2018-01-17 02:54:19',";
-	        $row.="'2018-01-17 02:54:19',";
-	        $row.="'{\"admin_style\":\"\",\"admin_language\":\"\",\"language\":\"\",\"editor\":\"\",\"helpsite\":\"\",\"timezone\":\"\"}',";
-	        $row.="'2018-01-17 02:54:19'";
-	        $row.=")";
-	        if ($i !== 30)
-	        	$row.=",";
-	        $query.=$row;    	
-        }
-        $db->setQuery($query);
-        if ($db->execute())
-			$output['result']='success!';
-		else $output['result']='error!';
-		return $output;
-	}
+
     private function sfw_check()
     {
     	$config = $this->getCTConfig();
-    	$app = JFactory::getApplication(); 
+    	$app = JFactory::getApplication();
 
 		if (!$app->isAdmin() && $config['sfw_enable'] == 1 && $_SERVER["REQUEST_METHOD"] == 'GET')
 		{
 		   	$is_sfw_check = true;
 			$sfw = new CleantalkSFW();
-			$sfw->ip_array = (array)CleantalkSFW::ip_get(array('real'), true);	
-				
+			$sfw->ip_array = (array)CleantalkSFW::ip_get(array('real'), true);
+
             foreach($sfw->ip_array as $key => $value)
             {
 		        if(isset($_COOKIE['ct_sfw_pass_key']) && $_COOKIE['ct_sfw_pass_key'] == md5($value . $config['apikey']))
@@ -2038,7 +2111,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 		            $sfw->sfw_update_logs($value, 'passed');
 		          }
 		        }
-	      	} unset($key, $value);	
+	      	} unset($key, $value);
 
 			if($is_sfw_check)
 			{
@@ -2050,9 +2123,9 @@ class plgSystemAntispambycleantalk extends JPlugin
 				}
 			}
 
-	        $save_params = array();    
+	        $save_params = array();
 
-            if ($config['sfw_check_interval'] > 0 && ($config['sfw_last_check'] + $config['sfw_check_interval']) < time() && $config['apikey'] !== '') 
+            if ($config['sfw_check_interval'] > 0 && ($config['sfw_last_check'] + $config['sfw_check_interval']) < time() && $config['apikey'] !== '')
             {
                 $sfw->sfw_update($config['apikey']);
                 $save_params['sfw_last_check'] = time();
@@ -2065,7 +2138,7 @@ class plgSystemAntispambycleantalk extends JPlugin
             }
 
             $this->saveCTConfig($save_params);
-		}    	
+		}
     }
 
     private function saveCTConfig($params)
@@ -2083,23 +2156,23 @@ class plgSystemAntispambycleantalk extends JPlugin
     }
 
 	private function ct_print_form( $arr, $k ){
-		
+
 		foreach( $arr as $key => $value ){
-			
+
 			if( !is_array( $value ) ){
-				
+
 				if( $k == '' )
 					print '<textarea name="'.$key.'" style="display:none;">'.htmlspecialchars( $value ).'</textarea>';
 				else
 					print '<textarea name="'.$k.'['.$key.']" style="display:none;">'.htmlspecialchars( $value ).'</textarea>';
-				
+
 			}
 		}
 	}
 
 	/**
 	* Function preforms remote call
-	*/	
+	*/
 	private function apbct_remote_call__perform()
 	{
 		$config = $this->getCTConfig();
@@ -2108,9 +2181,9 @@ class plgSystemAntispambycleantalk extends JPlugin
 
 		$save_params = array();
 		if(array_key_exists($remote_action, $config['remote_calls'])){
-					
+
 			if(time() - $config['remote_calls'][$remote_action]['last_call'] > self::APBCT_REMOTE_CALL_SLEEP){
-				
+
 				$save_params['remote_calls'][$remote_action]['last_call'] = time();
 				$this->saveCTConfig($save_params);
 
@@ -2123,12 +2196,12 @@ class plgSystemAntispambycleantalk extends JPlugin
 						die('OK');
 					// SFW update
 					}elseif($_GET['spbc_remote_call_action'] == 'sfw_update'){
-						$sfw = new CleantalkSFW();					
+						$sfw = new CleantalkSFW();
 						$result = $sfw->sfw_update($config['apikey']);
 						die(empty($result['error']) ? 'OK' : 'FAIL '.json_encode(array('error' => $result['error_string'])));
 					// SFW send logs
 					}elseif($_GET['spbc_remote_call_action'] == 'sfw_send_logs'){
-						$sfw = new CleantalkSFW();					
+						$sfw = new CleantalkSFW();
 						$result = $sfw->sfw_send_logs($config['apikey']);
 						die(empty($result['error']) ? 'OK' : 'FAIL '.json_encode(array('error' => $result['error_string'])));
 					// Update plugin
@@ -2141,7 +2214,6 @@ class plgSystemAntispambycleantalk extends JPlugin
 			}else
 				die('FAIL '.json_encode(array('error' => 'TOO_MANY_ATTEMPTS')));
 		}else
-			die('FAIL '.json_encode(array('error' => 'UNKNOWN_ACTION')));		
-	}		   
+			die('FAIL '.json_encode(array('error' => 'UNKNOWN_ACTION')));
+	}
 }
-
