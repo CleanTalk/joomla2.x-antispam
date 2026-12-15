@@ -7,7 +7,7 @@
     <license>GNU/GPLv2</license>
     <authorEmail>welcome@cleantalk.org</authorEmail>
     <authorUrl>cleantalk.org</authorUrl>
-    <version>6.4</version>
+    <version>6.5</version>
     <description>PLG_CLEANTALK_DESCRIPTION</description>
     <files>
 	<filename plugin="antispambycleantalk">antispambycleantalk.php</filename>
@@ -16,17 +16,17 @@
 	<filename plugin="antispambycleantalk">classes/CleantalkRequest.php</filename>
 	<filename plugin="antispambycleantalk">classes/CleantalkResponse.php</filename>
 	<filename plugin="antispambycleantalk">classes/CleantalkHelper.php</filename>
-	<filename plugin="antispambycleantalk">classes/CleantalkSFW.php</filename>	
+	<filename plugin="antispambycleantalk">classes/CleantalkSFW.php</filename>
 	<filename plugin="antispambycleantalk">classes/sfw_die_page.html</filename>
 	<filename plugin="antispambycleantalk">js/ct-settings.js</filename>
 	<filename plugin="antispambycleantalk">js/ct-functions.js</filename>
-	<filename plugin="antispambycleantalk">js/ct-external.js</filename>		
+	<filename plugin="antispambycleantalk">js/ct-external.js</filename>
 	<filename plugin="antispambycleantalk">css/ct-settings.css</filename>
 	<filename plugin="antispambycleantalk">jquery-1.11.2.min.js</filename>
 	<filename plugin="antispambycleantalk">preloader.gif</filename>
 	<filename plugin="antispambycleantalk">error.html</filename>
 	<filename plugin="antispambycleantalk">custom_config.php</filename>
-	
+
 	<folder>sql/mysql</folder>
     </files>
     <languages folder="language">
@@ -34,64 +34,64 @@
 	<language tag="en-GB">en-GB/en-GB.plg_system_antispambycleantalk.sys.ini</language>
 	<language tag="ru-RU">ru-RU/ru-RU.plg_system_antispambycleantalk.ini</language>
 	<language tag="ru-RU">ru-RU/ru-RU.plg_system_antispambycleantalk.sys.ini</language>
-    </languages> 
+    </languages>
     <!-- Joomla 1.7+ config -->
     <config>
 	<fields name="params">
 		<fieldset name="basic">
-			<field name="apikey" type="text" 
-				label="PLG_SYSTEM_CLEANTALK_PARAM_APIKEY" 
-				description="PLG_SYSTEM_CLEANTALK_PARAM_APIKEY_DESC" 
-				size="20" 
+			<field name="apikey" type="text"
+				label="PLG_SYSTEM_CLEANTALK_PARAM_APIKEY"
+				description="PLG_SYSTEM_CLEANTALK_PARAM_APIKEY_DESC"
+				size="20"
 				class="cleantalk_auth_key"
 				hint="PLG_SYSTEM_CLEANTALK_PARAM_APIKEY_HINT"
 			/>
-			<field name="key_control" type="spacer" 
+			<field name="key_control" type="spacer"
 				label="PLG_SYSTEM_CLEANTALK_PARAM_KEY_CONTROL_LABEL"
 				description="PLG_SYSTEM_CLEANTALK_PARAM_KEY_CONTROL_DESCRIPTION"
 				class="cleantalk_key_control display_none"
 			/>
-			<field name="hr_spacer" type="spacer" 
+			<field name="hr_spacer" type="spacer"
 				label="&lt;hr/&gt;"
 				class="cleantalk_spacer"
 			/>
-			<field name="check_register" type="checkbox" label="COM_PLUGINS_CT_CHECK_REGISTER" value="1" default="0" description="COM_PLUGINS_CT_CHECK_REGISTER_DESCRIPTION" />			
+			<field name="check_register" type="checkbox" label="COM_PLUGINS_CT_CHECK_REGISTER" value="1" default="0" description="COM_PLUGINS_CT_CHECK_REGISTER_DESCRIPTION" />
             <field name="general_contact_forms_test" type="checkbox" label="COM_PLUGINS_CT_CUSTOM_FORMS" value="1" default="0" description="COM_PLUGINS_CT_CUSTOM_FORMS_DESCRIPTION" />
             <field name="check_external" type="checkbox" label="COM_PLUGINS_CT_CHECK_EXTERNAL" value="1" default="0" description="COM_PLUGINS_CT_CHECK_EXTERNAL_DESCRIPTION" />
 			<field name="check_all_post" type="checkbox" label="COM_PLUGINS_CT_CHECK_ALL_POST" value="1" default="0" description="COM_PLUGINS_CT_CHECK_ALL_POST_DESCRIPTION" />
-			<field name="check_search" type="checkbox" label="COM_PLUGINS_CT_CHECK_SEARCH" value="1" default="0" description="COM_PLUGINS_CT_CHECK_SEARCH_DESCRIPTION" />			
+			<field name="check_search" type="checkbox" label="COM_PLUGINS_CT_CHECK_SEARCH" value="1" default="0" description="COM_PLUGINS_CT_CHECK_SEARCH_DESCRIPTION" />
 			<field name="skip_registered_users" type="checkbox" label="COM_PLUGINS_CT_SKIP_REGISTERED_USERS" value="1" default="0" description="COM_PLUGINS_CT_SKIP_REGISTERED_USERS_DESCRIPTION" />
 			<field name="sfw_enable" type="checkbox" label="COM_PLUGINS_CT_SPAM_FIREWALL" value="1" default="0" description="COM_PLUGINS_CT_SPAM_FIREWALL_DESCRIPTION" />
             <field name="tell_about_cleantalk" type="checkbox" label="COM_PLUGINS_CT_TELL_ABOUT" value="1" default="0" description="COM_PLUGINS_CT_TELL_ABOUT_DESCRIPTION" />
-			<field name="sfw_last_check" type="hidden" 
-				default="0" 
-			/>
-			<field name="sfw_check_interval" type="hidden" 
-				default="86400" 
-			/>
-			<field name="sfw_reload_timeout" type="hidden" 
-				default="3" 
-			/>
-			<field name="sfw_last_send_log" type="hidden" 
-				default="0" 
-			/>
-			<field name="server_url" type="hidden" 
-				label="PLG_SYSTEM_CLEANTALK_PARAM_SERVER" 
-				description="PLG_SYSTEM_CLEANTALK_PARAM_SERVER_DESC" 
-				size="50" 
-				default="http://moderate.cleantalk.org" 
-			/>
-			<field name="work_url" type="hidden" 
-				default="" 
-			/>
-			<field name="server_ttl" type="hidden" 
+			<field name="sfw_last_check" type="hidden"
 				default="0"
-			/>			
-			<field name="server_changed" type="hidden" 
-				default="0" 
-			/>											
-			<field name="user_token" type="hidden" 
-				default="" 
+			/>
+			<field name="sfw_check_interval" type="hidden"
+				default="86400"
+			/>
+			<field name="sfw_reload_timeout" type="hidden"
+				default="3"
+			/>
+			<field name="sfw_last_send_log" type="hidden"
+				default="0"
+			/>
+			<field name="server_url" type="hidden"
+				label="PLG_SYSTEM_CLEANTALK_PARAM_SERVER"
+				description="PLG_SYSTEM_CLEANTALK_PARAM_SERVER_DESC"
+				size="50"
+				default="http://moderate.cleantalk.org"
+			/>
+			<field name="work_url" type="hidden"
+				default=""
+			/>
+			<field name="server_ttl" type="hidden"
+				default="0"
+			/>
+			<field name="server_changed" type="hidden"
+				default="0"
+			/>
+			<field name="user_token" type="hidden"
+				default=""
 			/>
 			<field name ="service_id" type="hidden"
 				default=""
@@ -99,80 +99,80 @@
 			<field name ="spam_count" type="hidden"
 				default="0"
 			/>
-			<field name="show_notice" type="hidden" 
-				default="0" 
+			<field name="show_notice" type="hidden"
+				default="0"
 			/>
-			<field name="renew" type="hidden"  
-				default="0" 
-			/>	
-			<field name="trial" type="hidden"  
-				default="0" 
-			/>					
-			<field name="show_review" type="hidden"  
-				default="0" 
+			<field name="renew" type="hidden"
+				default="0"
 			/>
-			<field name="show_review_done" type="hidden"  
-				default="0" 
-			/>				
-			<field name="ip_license" type="hidden"  
-				default="0" 
+			<field name="trial" type="hidden"
+				default="0"
 			/>
-			<field name="license_trial" type="hidden"  
-				default="0" 
+			<field name="show_review" type="hidden"
+				default="0"
 			/>
-			<field name="valid" type="hidden"  
-				default="0" 
+			<field name="show_review_done" type="hidden"
+				default="0"
 			/>
-			<field name="auto_update_app" type="hidden"  
-				default="0" 
-			/>	
-			<field name="show_auto_update_notice" type="hidden"  
-				default="0" 
-			/>											
-			<field name="moderate_ip" type="hidden" 
-				default="0" 
+			<field name="ip_license" type="hidden"
+				default="0"
 			/>
-			<field name="moderate" type="hidden"  
-				default="0" 
-			/>	
-			<field name="acc_status_last_check" type="hidden"  
-				default="0" 
+			<field name="license_trial" type="hidden"
+				default="0"
 			/>
-			<field name="acc_status_check_interval" type="hidden"  
-				default="86400" 
-			/>										
-			<field name="ct_key_is_ok" type="hidden" 
-				default="0" 
+			<field name="valid" type="hidden"
+				default="0"
 			/>
- 			<field name="js_keys_store_days" type="hidden" 
-				default="14" 
-			/>	
- 			<field name="js_key_lifetime" type="hidden" 
-				default="86400" 
-			/>														               
+			<field name="auto_update_app" type="hidden"
+				default="0"
+			/>
+			<field name="show_auto_update_notice" type="hidden"
+				default="0"
+			/>
+			<field name="moderate_ip" type="hidden"
+				default="0"
+			/>
+			<field name="moderate" type="hidden"
+				default="0"
+			/>
+			<field name="acc_status_last_check" type="hidden"
+				default="0"
+			/>
+			<field name="acc_status_check_interval" type="hidden"
+				default="86400"
+			/>
+			<field name="ct_key_is_ok" type="hidden"
+				default="0"
+			/>
+ 			<field name="js_keys_store_days" type="hidden"
+				default="14"
+			/>
+ 			<field name="js_key_lifetime" type="hidden"
+				default="86400"
+			/>
 		</fieldset>
 		<fieldset name="jcomments">
-			<field name="groups" type="usergroup" 
-				label="PLG_SYSTEM_CLEANTALK_PARAM_GROUPS_LABEL" 
-				description="PLG_SYSTEM_CLEANTALK_PARAM_GROUPS_DESC" 
+			<field name="groups" type="usergroup"
+				label="PLG_SYSTEM_CLEANTALK_PARAM_GROUPS_LABEL"
+				description="PLG_SYSTEM_CLEANTALK_PARAM_GROUPS_DESC"
 				size="10"
-				multiple="true" 
+				multiple="true"
 				default="1"
 			/>
-        
+
             <field name="jcomments_unpublished_nofications" type="checkbox" label="COM_PLUGINS_JCOMMENTS_NOTIFY_NEW_UNPUBLISHED" value="0" />
             <field name="relevance_test" type="checkbox" label="COM_PLUGINS_RELEVANCE_TEST" value="0" />
-			<field name="key_control" type="spacer" 
+			<field name="key_control" type="spacer"
 				label="COM_PLUGINS_JCOMMENTS_NOTIFY_ENABLED"
-			/>            
-			
+			/>
+
 		</fieldset>
 		<fieldset name="checkuserscomments">
-			
+
 		</fieldset>
 		<fieldset name="connectionreports">
-			
-		</fieldset>	
+
+		</fieldset>
 	</fields>
     </config>
     <install>
@@ -185,10 +185,10 @@
             <file driver="mysql" charset="utf8">sql/mysql/uninstall.mysql.utf8.sql</file>
         </sql>
     </uninstall>
-	<update> 
+	<update>
       <schemas>
-         <schemapath type="mysql">sql/mysql/updates</schemapath> 
-      </schemas> 
+         <schemapath type="mysql">sql/mysql/updates</schemapath>
+      </schemas>
    </update>
 	<updateservers>
 		<server type="extension" priority="1" name="CleanTalk Update Site">https://raw.githubusercontent.com/CleanTalk/joomla25-3x-antispam/master/plugin-updates.xml</server>

@@ -8,10 +8,10 @@
 		<folder>system</folder>
 		<client_id>0</client_id>
 		<client>0</client>
-		<version>6.4</version>
+		<version>6.5</version>
 		<infourl title="Antispam by CleanTalk">https://cleantalk.org/joomla-anti-spam-plugin-without-captcha</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/CleanTalk/joomla25-3x-antispam/archive/6.4.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/CleanTalk/joomla25-3x-antispam/archive/6.5.zip</downloadurl>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
@@ -59,7 +59,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -79,7 +79,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -119,7 +119,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -139,7 +139,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -159,7 +159,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -179,7 +179,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -199,7 +199,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>		
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -219,7 +219,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>		
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -239,7 +239,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -259,7 +259,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -279,7 +279,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -439,7 +439,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>		
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>
@@ -459,7 +459,7 @@
 		<maintainer>CleanTalk</maintainer>
 		<maintainerurl>https://cleantalk.org</maintainerurl>
 		<targetplatform name="joomla" version="[23].*"/>
-	</update>	
+	</update>
 	<update>
 		<name>Antispam by CleanTalk</name>
 		<description>Antispam plugin for Joomla registrations and contacts, for VurtueMart, Rapid Contact, VTEM Contact, JComments 2.3, 3.0.</description>

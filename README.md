@@ -1,7 +1,7 @@
 Anti-spam plugin for Joomla 2.X.
 ============
 
-Version 6.4
+Version 6.5
 
 If you find this project useful, please consider starring ⭐ it on GitHub — it helps us grow and support development!
 
