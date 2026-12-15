@@ -22,7 +22,8 @@
 	<filename plugin="antispambycleantalk">js/ct-functions.js</filename>
 	<filename plugin="antispambycleantalk">js/ct-external.js</filename>
 	<filename plugin="antispambycleantalk">css/ct-settings.css</filename>
-	<filename plugin="antispambycleantalk">jquery-1.11.2.min.js</filename>
+	<filename plugin="antispambycleantalk">jquery-3.8.0.min.js</filename>
+	<filename plugin="antispambycleantalk">jquery-LICENSE.txt</filename>
 	<filename plugin="antispambycleantalk">preloader.gif</filename>
 	<filename plugin="antispambycleantalk">error.html</filename>
 	<filename plugin="antispambycleantalk">custom_config.php</filename>

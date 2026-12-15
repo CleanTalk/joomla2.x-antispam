@@ -823,7 +823,7 @@ class plgSystemAntispambycleantalk extends JPlugin
 				if(stripos($key,'jquery')!==false)
 					$is_jquery=true;
 			if(!$is_jquery)
-				$document->addScript(Juri::root()."plugins/system/antispambycleantalk/jquery-1.11.2.min.js");
+				$document->addScript(Juri::root()."plugins/system/antispambycleantalk/jquery-3.8.0.min.js");
 
 			$document->addScriptDeclaration("jQuery.noConflict();");
 			$document->addScriptDeclaration("var ct_joom25=true;");
